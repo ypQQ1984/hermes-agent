@@ -1522,6 +1522,17 @@ text-* variant utilities. */ .btn-arc {
   margin-top: var(--paragraph-gap);
 }
 
+/* And except scaffolding ↔ scaffolding: the full gap is the space between the
+   reply and the work around it, so a back-to-back run of thinking headers,
+   tool rows and status lines spent it between every line and read as stacked
+   cards. Adjacent scaffolding halves it — the same rhythm rows inside an
+   action group already tick at. `data-conversation-scaffold` marks all three. */
+[data-slot='aui_assistant-message-content']
+  > [data-conversation-scaffold]
+  + [data-conversation-scaffold] {
+  margin-top: calc(var(--turn-block-gap) / 2);
+}
+
 /* A streaming turn is sealed into several assistant bubbles as it goes
    (`message.interim`) and rehydrates into fewer, so the same two blocks are
    sometimes siblings inside one bubble and sometimes split across two. The
@@ -1530,6 +1541,16 @@ text-* variant utilities. */ .btn-arc {
    the column ticks at one interval either way. */
 [data-slot='aui_turn-pair'] > [data-slot='aui_assistant-message-root'] + [data-slot='aui_assistant-message-root'] {
   margin-top: calc(var(--turn-block-gap) - var(--conversation-turn-gap));
+}
+
+/* Unless the blocks either side of that seal are both scaffolding, in which
+   case the half gap is the target and the flex gap already covers most of it.
+   Topping up to the full gap here is what made a live run relax between rows
+   and then tighten once it rehydrated into one bubble. */
+[data-slot='aui_turn-pair']
+  > [data-slot='aui_assistant-message-root']:has(> [data-slot='aui_assistant-message-content'] > [data-conversation-scaffold]:last-child)
+  + [data-slot='aui_assistant-message-root']:has(> [data-slot='aui_assistant-message-content'] > [data-conversation-scaffold]:first-child) {
+  margin-top: calc(var(--turn-block-gap) / 2 - var(--conversation-turn-gap));
 }
 
 /* Message action bars — flat icon hits with default dim; only the hovered/focused control is full-strength. */
